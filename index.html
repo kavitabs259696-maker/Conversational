@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow AI</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Using Google Fonts for clean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="light-mode">
+    <div class="app-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <h2>Flow AI</h2>
+                </div>
+                <button class="new-chat-btn" id="new-chat-btn">
+                    <i class="fa-solid fa-plus"></i> New Chat
+                </button>
+            </div>
+
+            <div class="sidebar-content">
+                <h3 class="history-heading">Past History</h3>
+                <ul class="history-list" id="history-list">
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <h3 class="theme-heading">Theme</h3>
+                <div class="theme-options">
+                    <label class="theme-option">
+                        <input type="radio" name="theme" value="light" checked id="theme-light">
+                        <span class="theme-label">
+                            <i class="fa-regular fa-sun"></i> Light Mode
+                            <i class="fa-solid fa-check check-indicator"></i>
+                        </span>
+                    </label>
+                    <label class="theme-option">
+                        <input type="radio" name="theme" value="dark" id="theme-dark">
+                        <span class="theme-label">
+                            <i class="fa-regular fa-moon"></i> Dark Mode
+                            <i class="fa-solid fa-check check-indicator"></i>
+                        </span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <h2 id="chat-title">New Chat <i class="fa-solid fa-chevron-down small-arrow"></i></h2>
+            </header>
+
+            <div class="chat-container">
+                <!-- Center Welcome Area -->
+                <div class="welcome-area" id="welcome-area">
+                    <div class="welcome-glow"></div>
+                    <h1>Flow AI: New Chat</h1>
+                    <p>Generate ideas, write, code, and learn with Flow AI</p>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="messages-container" id="messages-container">
+                </div>
+            </div>
+
+            <!-- Bottom Chat Input -->
+            <div class="chat-input-area">
+                <div class="input-wrapper">
+                    <button class="icon-btn" id="mic-btn" title="Microphone"><i class="fa-solid fa-microphone"></i></button>
+                    <button class="icon-btn" id="attach-btn" title="Attach file"><i class="fa-solid fa-paperclip"></i></button>
+                    <input type="file" id="file-input" style="display: none;">
+                    <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off">
+                    <button class="icon-btn send-btn" id="send-btn" title="Send"><i class="fa-solid fa-arrow-up"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

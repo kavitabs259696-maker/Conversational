@@ -1,0 +1,9 @@
+"""
+extensions.py — Shared Flask extensions (avoids circular imports)
+"""
+
+from flask_sqlalchemy import SQLAlchemy
+from flask_cors import CORS
+
+db = SQLAlchemy()
+cors = CORS()

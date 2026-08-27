@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 4V20M7 4C11.5 4 15 6 15 10C15 12 13 13.5 11 14M7 4H15M7 14H12" stroke="#4da3ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2>Flow AI</h2>
+                </div>
+                <button class="new-chat-btn">
+                    <span class="plus-icon">+</span> New Chat
+                </button>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="history-section">
+                    <h3>Past History</h3>
+                    <ul class="history-list" id="history-list">
+                        <li class="history-item active">
+                            <div class="history-title-row">Brainstorming Session - Oct 28</div>
+                            <div class="history-preview">Brainstorming Session - Bener...</div>
+                        </li>
+                        <li class="history-item">
+                            <div class="history-title-row">Python Coding Help - Oct 27</div>
+                            <div class="history-preview">Python Coding Help - how rat...</div>
+                        </li>
+                        <li class="history-item">
+                            <div class="history-title-row">Creative Writing Idea - Oct 26</div>
+                            <div class="history-preview">Creative Writing Idea - and stu...</div>
+                        </li>
+                        <li class="history-item">
+                            <div class="history-title-row">Creative Writing Idea - Oct 25</div>
+                            <div class="history-preview">How can ideas of comnersatio...</div>
+                        </li>
+                        <li class="history-item">
+                            <div class="history-title-row">Creative Writing Idea - Oct 24</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="theme-section">
+                    <h3>Theme</h3>
+                    <div class="theme-options">
+                        <label class="theme-option active-theme">
+                            <div class="checkbox checked">
+                                <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7L6 10L11 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <span>Light Mode</span>
+                            <span class="theme-icon">☀️</span>
+                            <input type="radio" name="theme" value="light" checked class="hidden-radio">
+                        </label>
+                        <label class="theme-option">
+                            <div class="checkbox"></div>
+                            <span>Dark Mode</span>
+                            <span class="theme-icon">🌙</span>
+                            <input type="radio" name="theme" value="dark" class="hidden-radio">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <h2 id="chat-title">Brainstorming Session</h2>
+                <span class="dropdown-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+            </header>
+
+            <div class="chat-messages-container" id="chat-container">
+                <!-- Messages -->
+                <div class="messages" id="messages">
+                </div>
+
+                <!-- Welcome Area (Visible in demo state, normally hidden) -->
+                <div class="welcome-area" id="welcome-area">
+                    <div class="glow-effect"></div>
+                    <div class="welcome-content">
+                        <h2><span class="brand-text">Flow AI:</span> New Chat</h2>
+                        <p>Generate ideas, write, code, and learn with Flow AI</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <button class="icon-btn" id="mic-btn" title="Use microphone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+                </button>
+                <button class="icon-btn" id="attach-btn" title="Attach file">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+                </button>
+                <div class="input-wrapper">
+                    <input type="file" id="file-input" class="hidden">
+                    <input type="text" id="chat-input" placeholder="">
+                </div>
+                <button class="icon-btn send-btn" id="send-btn" title="Send message">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
